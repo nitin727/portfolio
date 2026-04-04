@@ -89,23 +89,27 @@ background: rgba(2,6,23,0.9);
 box-shadow: 0 5px 20px rgba(0,0,0,0.5);
 }
 
-/* ================= HERO ================= */
+/* ================= HERO FINAL PERFECT ================= */
 .hero {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 100px;
+
+  padding: 0 120px;   /* 🔥 main spacing */
   gap: 60px;
 }
 
+/* LEFT TEXT */
 .hero-text {
-  max-width: 550px;
+  flex: 1;
+  max-width: 520px;
   text-align: left;
 }
 
 .hero-text h1 {
-  font-size: 48px;
+  font-size: 52px;
+  line-height: 1.2;
 }
 
 .hero-text span {
@@ -113,8 +117,8 @@ box-shadow: 0 5px 20px rgba(0,0,0,0.5);
 }
 
 .hero-text h3 {
-  margin-top: 10px;
-  font-weight: 500;
+  margin-top: 15px;
+  font-size: 20px;
 }
 
 .hero-text p {
@@ -122,22 +126,110 @@ box-shadow: 0 5px 20px rgba(0,0,0,0.5);
   color: #94a3b8;
   line-height: 1.6;
 }
+.hero-text {
+  transform: translate(50px, 150px);
+}
+}
+/* BUTTON */
+.btn {
+  background: #38bdf8;
+  padding: 10px 20px;
+  color: black;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
 
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* RIGHT IMAGE */
+.hero-img {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.hero-img {
+   transform: translateY(-80px); /* upar */
+}
 .hero-img img {
-  width: 240px;
-  height: 240px;
+  width: 250px;
+  height: 250px;
   border-radius: 50%;
   border: 4px solid #38bdf8;
   box-shadow: 
-    0 0 25px #38bdf8,
-    0 0 60px rgba(56,189,248,0.3);
+    0 0 40px #38bdf8,
+    0 0 80px rgba(56,189,248,0.3);
+}
+/* BUTTON */
+.btn {
+  background: #38bdf8;
+  padding: 10px 20px;
+  color: black;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* RIGHT IMAGE */
+.hero-img {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end; /* right */
+}
+
+.hero-img img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+  box-shadow: 
+    0 0 40px #38bdf8,
+    0 0 80px rgba(56,189,248,0.3);
   transition: 0.4s;
 }
 
 .hero-img img:hover {
   transform: scale(1.05);
 }
+@media (max-width: 768px) {
 
+  .hero {
+    flex-direction: column; /* 🔥 stack */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    gap: 20px;
+  }
+
+  .hero-text {
+    order: 2; /* text niche */
+    max-width: 100%;
+  }
+
+  .hero-img {
+    order: 1; /* image upar */
+  }
+
+  .hero-img img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+  }
+}
 /* BUTTON */
 .btn {
   background: #38bdf8;
@@ -532,4 +624,48 @@ width: 100%;
 background: #020617;
 padding: 20px;
 }
+}
+.section {
+  display: none;
+}
+
+.active-section {
+  display: block;
+}
+
+/* active navbar */
+.active-link {
+  color: #00bcd4;
+  font-weight: bold;
+}
+/* ================= SMOOTH TRANSITION ================= */
+
+/* ================= SMOOTH SECTION ANIMATION ================= */
+
+.section {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+
+  opacity: 0;
+  transform: translateY(40px);
+  pointer-events: none;
+
+  transition: all 0.6s ease;
+}
+
+/* ACTIVE SECTION */
+.active-section {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  position: relative;
+}
+/* ================= MOBILE FIX ================= */
+@media (max-width: 768px) {
+  .section {
+    position: relative; /* 🔥 mobile me absolute hatao */
+    transform: none;
+  }
 }
